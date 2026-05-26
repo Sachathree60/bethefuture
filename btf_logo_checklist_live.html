@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTF Logo Checklist</title>
+<style>
+:root{--p:#8217FF;--g:#A6F986;--dark:#1C1140;--white:#fff;--border:#e5e7eb;--bg2:#f9fafb;--text:#111827;--text2:#6b7280;--text3:#9ca3af;--green:#22c55e;--green-bg:#f0fdf4;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f3f4f6;color:var(--text);}
+#login-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.login-card{background:var(--white);border-radius:20px;padding:28px 24px;width:100%;max-width:340px;border:1px solid var(--border);}
+.login-logo{width:56px;height:56px;background:var(--dark);border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+.login-title{font-size:18px;font-weight:700;text-align:center;color:var(--dark);}
+.login-sub{font-size:13px;color:var(--text2);text-align:center;margin:6px 0 20px;line-height:1.5;}
+.name-btns{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.name-btn{padding:14px;border-radius:12px;border:1.5px solid var(--border);background:var(--white);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .15s;text-align:left;}
+.name-btn:hover{border-color:var(--p);background:#f5f0ff;}
+.name-btn.selected{border-color:var(--p);background:#f5f0ff;color:var(--p);}
+.avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+.login-btn{width:100%;padding:14px;border-radius:12px;background:var(--p);color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;}
+.login-btn:disabled{background:var(--border);color:var(--text3);cursor:default;}
+#app-screen{display:none;}
+.header{background:var(--dark);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.header-title{font-size:14px;font-weight:700;color:#fff;}
+.header-sub{font-size:11px;color:var(--g);margin-top:1px;}
+.header-user{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:20px;padding:5px 10px;cursor:pointer;}
+.header-user span{font-size:12px;color:#fff;font-weight:500;}
+.stats{background:var(--dark);padding:0 16px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.stat{background:rgba(255,255,255,.07);border-radius:10px;padding:10px;text-align:center;}
+.stat-val{font-size:22px;font-weight:700;color:#fff;line-height:1;}
+.stat-val.grn{color:var(--g);}
+.stat-lbl{font-size:10px;color:rgba(255,255,255,.45);margin-top:2px;}
+.pbar-wrap{background:var(--dark);padding:0 16px 16px;}
+.pbar-bg{height:5px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden;}
+.pbar-fill{height:100%;background:var(--g);border-radius:3px;transition:width .4s;}
+.pbar-lbl{font-size:10px;color:rgba(255,255,255,.4);margin-top:5px;text-align:right;}
+.team-strip{background:var(--white);padding:12px 16px;border-bottom:1px solid var(--border);display:flex;gap:16px;overflow-x:auto;}
+.team-strip::-webkit-scrollbar{display:none;}
+.team-member{display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0;}
+.tm-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;}
+.tm-name{font-size:11px;color:var(--text2);font-weight:500;}
+.tm-count{font-size:12px;font-weight:700;color:var(--text);}
+.tm-you{font-size:9px;color:var(--p);font-weight:700;background:#f0e8ff;padding:1px 6px;border-radius:10px;}
+.sync-bar{background:#f0fdf4;border-bottom:1px solid #bbf7d0;padding:8px 16px;display:flex;align-items:center;gap:8px;font-size:12px;color:#166534;}
+.sync-bar.syncing{background:#fefce8;border-color:#fde68a;color:#854d0e;}
+.sync-bar.error{background:#fff5f5;border-color:#fca5a5;color:#dc2626;}
+.filter-wrap{background:var(--white);padding:8px 16px;border-bottom:1px solid var(--border);overflow-x:auto;white-space:nowrap;}
+.filter-wrap::-webkit-scrollbar{display:none;}
+.fbtn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid var(--border);background:var(--white);color:var(--text2);cursor:pointer;margin-right:5px;transition:all .15s;}
+.fbtn.active{background:var(--dark);color:#fff;border-color:var(--dark);}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block;}
+.list{padding:10px 14px 80px;}
+.cat-label{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:12px 0 5px;display:flex;align-items:center;gap:8px;}
+.cat-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.org-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--white);margin-bottom:7px;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;user-select:none;}
+.org-card:active{transform:scale(.98);}
+.org-card.done{border-color:#bbf7d0;background:var(--green-bg);}
+.logo-thumb{width:44px;height:44px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:11px;font-weight:700;color:var(--text2);}
+.logo-thumb.has{border-color:#bbf7d0;}
+.logo-thumb img{width:100%;height:100%;object-fit:contain;}
+.org-info{flex:1;min-width:0;}
+.org-name{font-size:13px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.org-meta{font-size:11px;color:var(--text3);margin-top:2px;display:flex;align-items:center;gap:4px;}
+.by-badge{display:inline-flex;align-items:center;gap:3px;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:700;}
+.org-action{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--text3);font-size:18px;}
+.org-card.done .org-action{background:var(--green);border-color:var(--green);color:#fff;font-size:14px;font-weight:700;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:flex-end;justify-content:center;}
+.overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:20px 20px 0 0;padding:18px 18px 30px;width:100%;max-width:480px;animation:up .25s ease;}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mhandle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px;}
+.morg{font-size:16px;font-weight:700;}
+.mcat{font-size:12px;color:var(--text3);margin-top:2px;margin-bottom:14px;}
+.mprev{width:90px;height:90px;border-radius:14px;border:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;overflow:hidden;font-size:20px;font-weight:700;color:var(--text3);}
+.mprev img{width:100%;height:100%;object-fit:contain;}
+.mowned{border-radius:8px;padding:8px 12px;font-size:12px;font-weight:500;margin-bottom:10px;text-align:center;display:none;}
+.drop{border:2px dashed var(--border);border-radius:12px;padding:22px 16px;text-align:center;cursor:pointer;margin-bottom:12px;transition:border-color .15s;}
+.drop:hover{border-color:var(--p);}
+.drop-icon{font-size:28px;color:var(--text3);margin-bottom:4px;}
+.drop-lbl{font-size:14px;color:var(--text2);font-weight:500;}
+.drop-sub{font-size:11px;color:var(--text3);margin-top:2px;}
+.mbtns{display:flex;gap:8px;margin-top:4px;}
+.mbtns button{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none;}
+.bcncl{background:var(--bg2);color:var(--text2);}
+.bsave{background:var(--green);color:#fff;}
+.bsave:disabled{background:var(--border);color:var(--text3);cursor:default;}
+.bdel{display:none;width:100%;padding:10px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #fca5a5;background:#fff5f5;color:#dc2626;margin-bottom:10px;}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;font-weight:500;z-index:999;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;}
+.spinner{width:14px;height:14px;border:2px solid rgba(0,0,0,.15);border-top-color:#166534;border-radius:50%;animation:spin .6s linear infinite;flex-shrink:0;}
+.spinner.light{border-color:rgba(255,255,255,.3);border-top-color:#fff;}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg width="28" height="22" viewBox="0 0 479 381"><path fill="#A6F986" d="M76.44,337.12l-.81-1.15.02-20.25h-24.96l-1.19-1.19v-21h-26.15v-42.4l1.19-1.19h50.72l1.19,1.19v20.21h24.96l1.19,1.19v21h25.36v-21l1.19-1.19h51.12v-42.8h-25.36v21.4h-53.1v-21.4h-26.15v-21l-1.19-1.19h-24.96v-43.59h79.25v43.59h25.36v-21.4h24.96l1.19-1.19v-42.4h-26.15V54.19h26.15v-22.19h26.15V11l1.19-1.02c.32-.02.6.62.79.62h77.27v21.4h26.15v22.19h26.15v87.18h-26.15v42.4l1.19,1.19h24.96v21.4h24.96l1.19-1.19v-42.4h78.46v43.59h-24.96l-1.19,1.19v21h-26.15v21.4h-52.31v-21.4h-26.15v42.8h52.31v22.19h24.96l1.19-1.19v-21h24.96l1.19-1.19v-20.21h52.31v43.59h-26.15v22.19h-26.15c-.68,3.97,1.24,18.16-.79,20.61l-3.17.79c-19.89,1.67-45.35.21-65.78,0-2.22-1.92-6.13.23-8.72-1.59-.25-5.25.85-13.16,0-17.83-.16-.89-.4-1.48-1.19-1.98h-50.72l-1.19-1.19v-21h-26.15v-86.38h-25.36v86.38h-26.15v21l-1.19,1.19h-51.12l.02,20.25-.81,1.15v-1.58c-2.94,1.84-6.98-.36-9.51,1.58-21.02.23-43.27.75-64.19,0-.52-1.25-3.44-1.25-3.96,0Z"/></svg>
+    </div>
+    <div class="login-title">BTF Logo Checklist</div>
+    <div class="login-sub">Wie ben jij? Kies je naam om te beginnen.</div>
+    <div class="name-btns" id="name-btns"></div>
+    <button class="login-btn" id="login-btn" disabled onclick="doLogin()">Doorgaan →</button>
+  </div>
+</div>
+
+<div id="app-screen">
+  <div class="header">
+    <div>
+      <div class="header-title">Logo checklist · Be The Future</div>
+      <div class="header-sub">Ahoy Rotterdam</div>
+    </div>
+    <div class="header-user" onclick="switchUser()">
+      <div class="avatar" id="h-av" style="width:24px;height:24px;font-size:10px;"></div>
+      <span id="h-name"></span>
+      <span style="color:rgba(255,255,255,.4);font-size:11px;">↺</span>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-val grn" id="s-done">0</div><div class="stat-lbl">Verzameld</div></div>
+    <div class="stat"><div class="stat-val" id="s-left">50</div><div class="stat-lbl">Resterend</div></div>
+    <div class="stat"><div class="stat-val" id="s-pct">0%</div><div class="stat-lbl">Klaar</div></div>
+  </div>
+  <div class="pbar-wrap">
+    <div class="pbar-bg"><div class="pbar-fill" id="pbar" style="width:0%"></div></div>
+    <div class="pbar-lbl" id="pbar-lbl">laden...</div>
+  </div>
+  <div class="sync-bar" id="sync-bar">
+    <div class="spinner" id="sync-spinner"></div>
+    <span id="sync-msg">Verbinding maken met database...</span>
+  </div>
+  <div class="team-strip" id="team-strip"></div>
+  <div class="filter-wrap">
+    <button class="fbtn active" onclick="setFilter('all',this)">Alles</button>
+    <button class="fbtn" onclick="setFilter('missing',this)">Nog te doen</button>
+    <button class="fbtn" onclick="setFilter('mine',this)">Mijn uploads</button>
+    <button class="fbtn" onclick="setFilter('groen',this)"><span class="dot" style="background:#1a6b2a"></span> Groot Rdam</button>
+    <button class="fbtn" onclick="setFilter('blauw',this)"><span class="dot" style="background:#1565a8"></span> Welzijn</button>
+    <button class="fbtn" onclick="setFilter('paars',this)"><span class="dot" style="background:#6b21a8"></span> Preventie</button>
+    <button class="fbtn" onclick="setFilter('roze',this)"><span class="dot" style="background:#9d174d"></span> Armoede</button>
+    <button class="fbtn" onclick="setFilter('geel',this)"><span class="dot" style="background:#854d0e"></span> Sport</button>
+    <button class="fbtn" onclick="setFilter('rood',this)"><span class="dot" style="background:#991b1b"></span> Zorg</button>
+    <button class="fbtn" onclick="setFilter('bruin',this)"><span class="dot" style="background:#6b3a1f"></span> Digitaal</button>
+    <button class="fbtn" onclick="setFilter('oranje',this)"><span class="dot" style="background:#c2410c"></span> BTF app</button>
+    <button class="fbtn" onclick="setFilter('mint',this)"><span class="dot" style="background:#0f766e"></span> Lokaal</button>
+  </div>
+  <div class="list" id="org-list"></div>
+</div>
+
+<div class="overlay" id="org-modal" onclick="if(event.target.id==='org-modal')closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mhandle"></div>
+    <div class="morg" id="m-name"></div>
+    <div class="mcat" id="m-cat"></div>
+    <div class="mprev" id="m-prev"></div>
+    <div class="mowned" id="m-owned"></div>
+    <button class="bdel" id="m-del" onclick="delLogo()">✕ Logo verwijderen</button>
+    <div class="drop" id="drop" onclick="document.getElementById('fin').click()">
+      <div class="drop-icon">↑</div>
+      <div class="drop-lbl">Tik om een logo te kiezen</div>
+      <div class="drop-sub">PNG · JPG · SVG · WebP</div>
+    </div>
+    <div class="mbtns">
+      <button class="bcncl" onclick="closeModal()">Annuleren</button>
+      <button class="bsave" id="m-save" onclick="saveLogo()" disabled>Opslaan</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fin" accept="image/*" style="display:none">
+<div class="toast" id="toast"></div>
+
+<script>
+const SUPABASE_URL = 'https://cmuwamvleixtpamvosuv.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNtdXdhbXZsZWl4dHBhbXZvc3V2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3ODQ1ODAsImV4cCI6MjA5NTM2MDU4MH0.wgXaa25UbXCZYqzIgzdUdyqDtSXZWLVjTQe-55jKmPQ';
+
+const ORGS=[
+  {id:'wijkteam',name:'Wijkteam Rotterdam',cat:'groen',catLabel:'Groot Rotterdam area'},
+  {id:'urbanskillsz',name:'Urban Skillsz',cat:'groen',catLabel:'Groot Rotterdam area'},
+  {id:'smwr',name:'SMWR',cat:'groen',catLabel:'Groot Rotterdam area'},
+  {id:'joz',name:'JOZ',cat:'groen',catLabel:'Groot Rotterdam area'},
+  {id:'kinderdam',name:'Kinderdam',cat:'groen',catLabel:'Groot Rotterdam area'},
+  {id:'solwelzijn',name:'Sol Welzijn',cat:'blauw',catLabel:'Welzijn'},
+  {id:'dock',name:'Stichting DOCK Rotterdam Rijnmond',cat:'blauw',catLabel:'Welzijn'},
+  {id:'nouvellegen',name:'Nouvelle Gen',cat:'blauw',catLabel:'Welzijn'},
+  {id:'bibliotheek',name:'Bibliotheek Rotterdam',cat:'blauw',catLabel:'Welzijn'},
+  {id:'radar_incl',name:'Radar (inclusio)',cat:'blauw',catLabel:'Welzijn'},
+  {id:'youz',name:'Youz preventie',cat:'paars',catLabel:'Preventie'},
+  {id:'leergeld',name:'Stichting Leergeld',cat:'paars',catLabel:'Preventie'},
+  {id:'geldplein',name:'Geldplein',cat:'paars',catLabel:'Preventie'},
+  {id:'rotterdampas',name:'Rotterdampas',cat:'paars',catLabel:'Preventie'},
+  {id:'schouders',name:'Schouders eronder',cat:'paars',catLabel:'Preventie'},
+  {id:'gelijkwaardig',name:'(Gelijk)waardig herstel',cat:'paars',catLabel:'Preventie'},
+  {id:'opgroei',name:'Opgroeipraktijk',cat:'paars',catLabel:'Preventie'},
+  {id:'mantelfoon',name:'Mantelfoon',cat:'paars',catLabel:'Preventie'},
+  {id:'avansanare',name:'Avant Sanare',cat:'roze',catLabel:'Armoede'},
+  {id:'villapinedo',name:'Villa Pinedo',cat:'roze',catLabel:'Armoede'},
+  {id:'whoami',name:'Who Am I',cat:'roze',catLabel:'Armoede'},
+  {id:'vraagwijzer',name:'Vraagwijzer',cat:'roze',catLabel:'Armoede'},
+  {id:'fitfysio',name:'Fit Fysiotherapie',cat:'roze',catLabel:'Armoede'},
+  {id:'feyenoord',name:'Feyenoord Rotterdam',cat:'geel',catLabel:'Sport en cultuur'},
+  {id:'skvr',name:'SKVR',cat:'geel',catLabel:'Sport en cultuur'},
+  {id:'cultnorth',name:'Cult North',cat:'geel',catLabel:'Sport en cultuur'},
+  {id:'jeugdaanzet',name:'Jeugd aan Zet',cat:'geel',catLabel:'Sport en cultuur'},
+  {id:'kouras',name:'Kouras (champions of the future)',cat:'geel',catLabel:'Sport en cultuur'},
+  {id:'prodflow',name:'Productiehuis Flow',cat:'geel',catLabel:'Sport en cultuur'},
+  {id:'playing4',name:'Playing 4 succes / Betrokken Spartaan / Dreamteam / Excelsior',cat:'geel',catLabel:'Sport en cultuur'},
+  {id:'radar',name:'Radar',cat:'geel',catLabel:'Sport en cultuur'},
+  {id:'pit',name:'PIT team (Groot Rotterdam)',cat:'geel',catLabel:'Sport en cultuur'},
+  {id:'cjg',name:'CJG',cat:'rood',catLabel:'Zorg / hulp'},
+  {id:'hvk',name:'Huiselijk geweld en kindermishandeling',cat:'rood',catLabel:'Zorg / hulp'},
+  {id:'nooittlaat',name:'Stichting Nooit te laat',cat:'rood',catLabel:'Zorg / hulp'},
+  {id:'stichtingjij',name:'Stichting Jij',cat:'rood',catLabel:'Zorg / hulp'},
+  {id:'enver',name:'Enver',cat:'rood',catLabel:'Zorg / hulp'},
+  {id:'duce',name:'Duce',cat:'rood',catLabel:'Zorg / hulp'},
+  {id:'defence',name:'Defence for Children',cat:'rood',catLabel:'Zorg / hulp'},
+  {id:'levelstv',name:'Levels TV',cat:'bruin',catLabel:'Digitale inclusie'},
+  {id:'indigo',name:'Indigo',cat:'bruin',catLabel:'Digitale inclusie'},
+  {id:'dcr',name:'Digital Child Rights',cat:'bruin',catLabel:'Digitale inclusie'},
+  {id:'sociaalailab',name:'Sociaal AI Lab',cat:'bruin',catLabel:'Digitale inclusie'},
+  {id:'chatlicense',name:'Chat License?',cat:'bruin',catLabel:'Digitale inclusie'},
+  {id:'hackshield',name:'Hackshield?',cat:'bruin',catLabel:'Digitale inclusie'},
+  {id:'btfocti',name:'BTF Octi app 4 kramen/area',cat:'oranje',catLabel:'BTF app area'},
+  {id:'quardin',name:'Quardin',cat:'oranje',catLabel:'BTF app area'},
+  {id:'livingroom',name:'Livingroom',cat:'oranje',catLabel:'BTF app area'},
+  {id:'rabobank',name:'Rabobank',cat:'oranje',catLabel:'BTF app area'},
+  {id:'yets',name:'Yets Foundation (Schiedam)',cat:'mint',catLabel:'Couleur locale'},
+  {id:'diarozenburg',name:'Dia Rozenburg',cat:'mint',catLabel:'Couleur locale'},
+];
+
+const TEAM=[
+  {name:'Jules',color:'#8217FF'},
+  {name:'Zain',color:'#0f766e'},
+  {name:'Sacha',color:'#c2410c'},
+];
+
+const CAT_COLORS={groen:'#1a6b2a',blauw:'#1565a8',paars:'#6b21a8',roze:'#9d174d',geel:'#854d0e',rood:'#991b1b',bruin:'#6b3a1f',oranje:'#c2410c',mint:'#0f766e'};
+
+let me=null, currentOrg=null, pendingUrl=null, filter='all', dbData={};
+
+async function sbFetch(path, opts={}) {
+  const res = await fetch(SUPABASE_URL+'/rest/v1/'+path, {
+    ...opts,
+    headers: {
+      'apikey': SUPABASE_KEY,
+      'Authorization': 'Bearer '+SUPABASE_KEY,
+      'Content-Type': 'application/json',
+      'Prefer': 'return=representation',
+      ...opts.headers
+    }
+  });
+  if (!res.ok) throw new Error(await res.text());
+  const txt = await res.text();
+  return txt ? JSON.parse(txt) : null;
+}
+
+async function loadData() {
+  setSyncState('syncing','Laden...');
+  try {
+    const rows = await sbFetch('logos?select=*');
+    dbData = {};
+    rows.forEach(r => dbData[r.id] = {url: r.url, by: r.by, ts: r.ts});
+    setSyncState('ok','Live gesynchroniseerd ✓');
+    refresh();
+  } catch(e) {
+    setSyncState('error','Verbindingsfout — controleer internet');
+  }
+}
+
+async function upsertLogo(id, url, by) {
+  setSyncState('syncing','Opslaan...');
+  try {
+    await sbFetch('logos', {
+      method: 'POST',
+      headers: {'Prefer':'resolution=merge-duplicates,return=representation'},
+      body: JSON.stringify({id, url, by, ts: Date.now()})
+    });
+    dbData[id] = {url, by, ts: Date.now()};
+    setSyncState('ok','Opgeslagen ✓');
+    refresh();
+  } catch(e) {
+    setSyncState('error','Opslaan mislukt');
+  }
+}
+
+async function removeLogo(id) {
+  setSyncState('syncing','Verwijderen...');
+  try {
+    await sbFetch('logos?id=eq.'+id, {method:'DELETE'});
+    delete dbData[id];
+    setSyncState('ok','Verwijderd ✓');
+    refresh();
+  } catch(e) {
+    setSyncState('error','Verwijderen mislukt');
+  }
+}
+
+function setSyncState(state, msg) {
+  const bar = document.getElementById('sync-bar');
+  const sp = document.getElementById('sync-spinner');
+  const txt = document.getElementById('sync-msg');
+  bar.className = 'sync-bar' + (state !== 'ok' ? ' '+state : '');
+  sp.style.display = state === 'syncing' ? 'block' : 'none';
+  txt.textContent = msg;
+}
+
+function ini(n){return n.trim().split(/\s+/).slice(0,2).map(w=>w[0].toUpperCase()).join('');}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+const nb=document.getElementById('name-btns');
+TEAM.forEach(u=>{
+  const b=document.createElement('button');
+  b.className='name-btn';
+  b.innerHTML=`<div class="avatar" style="background:${u.color}">${ini(u.name)}</div><span>${esc(u.name)}</span>`;
+  b.onclick=()=>{document.querySelectorAll('.name-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');me=u;document.getElementById('login-btn').disabled=false;};
+  nb.appendChild(b);
+});
+
+function doLogin(){
+  if(!me)return;
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app-screen').style.display='block';
+  const av=document.getElementById('h-av');
+  av.style.background=me.color;av.textContent=ini(me.name);
+  document.getElementById('h-name').textContent=me.name;
+  loadData();
+  setInterval(loadData, 15000);
+}
+
+function switchUser(){
+  document.getElementById('app-screen').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+  document.querySelectorAll('.name-btn').forEach(x=>x.classList.remove('selected'));
+  document.getElementById('login-btn').disabled=true;
+  me=null;
+}
+
+function refresh(){updateStats();renderTeam();renderList();}
+
+function updateStats(){
+  const done=Object.keys(dbData).length;
+  const total=ORGS.length;
+  const pct=Math.round(done/total*100);
+  document.getElementById('s-done').textContent=done;
+  document.getElementById('s-left').textContent=total-done;
+  document.getElementById('s-pct').textContent=pct+'%';
+  document.getElementById('pbar').style.width=pct+'%';
+  document.getElementById('pbar-lbl').textContent=done+' van '+total+' logos verzameld';
+}
+
+function renderTeam(){
+  const strip=document.getElementById('team-strip');
+  strip.innerHTML='';
+  TEAM.forEach(u=>{
+    const cnt=Object.values(dbData).filter(v=>v.by===u.name).length;
+    const isMe=me&&u.name===me.name;
+    const div=document.createElement('div');
+    div.className='team-member';
+    div.innerHTML=`<div class="tm-avatar" style="background:${u.color}">${ini(u.name)}</div><div class="tm-name">${esc(u.name)}${isMe?' <span class="tm-you">jij</span>':''}</div><div class="tm-count">${cnt} logo${cnt!==1?'s':''}</div>`;
+    strip.appendChild(div);
+  });
+}
+
+function renderList(){
+  const list=document.getElementById('org-list');
+  list.innerHTML='';
+  let lastCat=null;
+  const filtered=ORGS.filter(o=>{
+    if(filter==='all')return true;
+    if(filter==='missing')return!dbData[o.id];
+    if(filter==='mine')return dbData[o.id]&&dbData[o.id].by===me.name;
+    return o.cat===filter;
+  });
+  if(!filtered.length){
+    list.innerHTML='<p style="text-align:center;color:#9ca3af;font-size:14px;padding:40px 0;">Geen resultaten</p>';
+    return;
+  }
+  filtered.forEach(org=>{
+    const entry=dbData[org.id];
+    if(org.catLabel!==lastCat){
+      lastCat=org.catLabel;
+      const lbl=document.createElement('div');
+      lbl.className='cat-label';
+      lbl.style.color=CAT_COLORS[org.cat]||'#6b7280';
+      lbl.textContent=org.catLabel;
+      list.appendChild(lbl);
+    }
+    const card=document.createElement('div');
+    card.className='org-card'+(entry?' done':'');
+    card.setAttribute('role','button');card.setAttribute('tabindex','0');
+    card.onclick=()=>openModal(org);
+    card.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openModal(org);};
+    const thumb=document.createElement('div');
+    thumb.className='logo-thumb'+(entry?' has':'');
+    if(entry){const img=document.createElement('img');img.src=entry.url;img.alt=org.name;thumb.appendChild(img);}
+    else{thumb.textContent=ini(org.name);}
+    const info=document.createElement('div');
+    info.className='org-info';
+    let meta='';
+    if(entry){const u=TEAM.find(t=>t.name===entry.by);meta=`<span class="by-badge" style="background:${u?u.color+'22':'#f3f4f6'};color:${u?u.color:'#6b7280'}">${esc(entry.by)}</span>`;}
+    else{meta=`<span>${esc(org.catLabel)}</span>`;}
+    info.innerHTML=`<div class="org-name">${esc(org.name)}</div><div class="org-meta">${meta}</div>`;
+    const action=document.createElement('div');
+    action.className='org-action';
+    action.textContent=entry?'✓':'↑';
+    card.appendChild(thumb);card.appendChild(info);card.appendChild(action);
+    list.appendChild(card);
+  });
+}
+
+function openModal(org){
+  currentOrg=org;pendingUrl=null;
+  const entry=dbData[org.id];
+  document.getElementById('m-name').textContent=org.name;
+  document.getElementById('m-cat').textContent=org.catLabel;
+  document.getElementById('m-save').disabled=true;
+  document.getElementById('fin').value='';
+  const prev=document.getElementById('m-prev');
+  if(entry){prev.innerHTML=`<img src="${entry.url}" alt="${esc(org.name)}">`;}
+  else{prev.textContent=ini(org.name);}
+  const owned=document.getElementById('m-owned');
+  const del=document.getElementById('m-del');
+  if(entry&&entry.by!==me.name){
+    const u=TEAM.find(t=>t.name===entry.by);
+    owned.style.display='block';
+    owned.style.background=u?u.color+'18':'#f3f4f6';
+    owned.style.color=u?u.color:'#6b7280';
+    owned.textContent='Geüpload door '+entry.by+' · jij kunt dit overschrijven';
+    del.style.display='none';
+  }else if(entry){owned.style.display='none';del.style.display='block';}
+  else{owned.style.display='none';del.style.display='none';}
+  document.getElementById('org-modal').classList.add('open');
+}
+
+function closeModal(){document.getElementById('org-modal').classList.remove('open');currentOrg=null;pendingUrl=null;}
+
+async function saveLogo(){
+  if(!currentOrg||!pendingUrl)return;
+  document.getElementById('m-save').disabled=true;
+  closeModal();
+  await upsertLogo(currentOrg.id, pendingUrl, me.name);
+  toast('Logo opgeslagen ✓');
+}
+
+async function delLogo(){
+  if(!currentOrg)return;
+  closeModal();
+  await removeLogo(currentOrg.id);
+  toast('Logo verwijderd');
+}
+
+function setFilter(f,btn){
+  filter=f;
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');renderList();
+}
+
+document.getElementById('fin').addEventListener('change',function(){
+  if(!this.files[0])return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    pendingUrl=ev.target.result;
+    document.getElementById('m-prev').innerHTML=`<img src="${pendingUrl}" alt="preview">`;
+    document.getElementById('m-save').disabled=false;
+  };
+  r.readAsDataURL(this.files[0]);
+});
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+</script>
+</body>
+</html>
